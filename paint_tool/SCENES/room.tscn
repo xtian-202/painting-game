@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf6mhuqf0dfeh"]
+[gd_scene load_steps=9 format=3 uid="uid://cf6mhuqf0dfeh"]
 
 [ext_resource type="Texture2D" uid="uid://d36epodvbwtb4" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_diff_4k.png" id="1_fwbdn"]
 [ext_resource type="Texture2D" uid="uid://bjb5334ri18o3" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_nor_gl_4k.png" id="2_repru"]
@@ -17,11 +17,23 @@ size = Vector2(200, 200)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_11vys"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_repru"]
+albedo_texture = ExtResource("1_fwbdn")
+roughness_texture = ExtResource("3_repru")
+normal_enabled = true
+normal_texture = ExtResource("2_repru")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_iknyl"]
+material = SubResource("StandardMaterial3D_repru")
+size = Vector2(50, 25)
+
 [node name="Room" type="Node3D"]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.177727, 0.826932, -0.533476, 0.331054, 0.460269, 0.823745, 0.926724, -0.323011, -0.191957, -18.3808, 16.5348, 4.39944)
+transform = Transform3D(-0.611503, -0.366303, 0.701346, 0.365376, 0.655497, 0.660927, -0.701829, 0.660414, -0.267, -0.234514, 12.4623, -9.64138)
 shadow_enabled = true
+sky_mode = 1
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_l2ba7")
@@ -29,3 +41,26 @@ mesh = SubResource("PlaneMesh_l2ba7")
 [node name="Player" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_11vys")
+
+[node name="PlayerCamera" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.510194, -0.492678)
+
+[node name="Wall1" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 7.5, -21.173)
+mesh = SubResource("QuadMesh_iknyl")
+
+[node name="Wall2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-3, 0, -2.62268e-07, 0, 3, 0, 2.62268e-07, 0, -3, 0, 7.5, 13.557)
+mesh = SubResource("QuadMesh_iknyl")
+
+[node name="Wall3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.31134e-07, 0, 3, 0, 3, 0, -3, 0, -1.31134e-07, -23.4774, 7.5, -0.0143166)
+mesh = SubResource("QuadMesh_iknyl")
+
+[node name="Wall4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.31134e-07, 0, -3, 0, 3, 0, 3, 0, -1.31134e-07, 25.6568, 7.5, -0.0143166)
+mesh = SubResource("QuadMesh_iknyl")
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.31134e-07, -3, 1.31134e-07, 0, -1.31134e-07, -3, 3, -1.31134e-07, 5.73206e-15, -0.0358181, 15, -0.014)
+mesh = SubResource("QuadMesh_iknyl")
