@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://iwis14nao5mw"]
+
+[ext_resource type="PackedScene" uid="uid://bnyucwh84618k" path="res://SCENES/paint_tool.tscn" id="1_xh1h4"]
+[ext_resource type="PackedScene" uid="uid://cf6mhuqf0dfeh" path="res://SCENES/room.tscn" id="2_ac0l5"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Paint-Tool" parent="." instance=ExtResource("1_xh1h4")]
+
+[node name="Room" parent="." instance=ExtResource("2_ac0l5")]

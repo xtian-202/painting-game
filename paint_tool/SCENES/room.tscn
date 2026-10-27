@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://cf6mhuqf0dfeh"]
+
+[ext_resource type="Texture2D" uid="uid://d36epodvbwtb4" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_diff_4k.png" id="1_fwbdn"]
+[ext_resource type="Texture2D" uid="uid://bjb5334ri18o3" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_nor_gl_4k.png" id="2_repru"]
+[ext_resource type="Texture2D" uid="uid://carh1slvigybf" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_rough_4k.png" id="3_repru"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iknyl"]
+albedo_texture = ExtResource("1_fwbdn")
+roughness_texture = ExtResource("3_repru")
+normal_enabled = true
+normal_texture = ExtResource("2_repru")
+uv1_scale = Vector3(15, 15, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l2ba7"]
+material = SubResource("StandardMaterial3D_iknyl")
+size = Vector2(200, 200)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_11vys"]
+
+[node name="Room" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.177727, 0.826932, -0.533476, 0.331054, 0.460269, 0.823745, 0.926724, -0.323011, -0.191957, -18.3808, 16.5348, 4.39944)
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_l2ba7")
+
+[node name="Player" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_11vys")
