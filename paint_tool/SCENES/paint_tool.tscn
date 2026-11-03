@@ -12,7 +12,6 @@ script = ExtResource("1_t20ps")
 [node name="Img" type="Sprite2D" parent="."]
 position = Vector2(663, 311)
 script = ExtResource("1_ooct4")
-image_size = Vector2i(750, 750)
 brush_texture = ExtResource("2_bcfri")
 
 [node name="BrushOutline" type="Sprite2D" parent="Img"]
