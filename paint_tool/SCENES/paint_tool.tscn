@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://bnyucwh84618k"]
+[gd_scene load_steps=7 format=3 uid="uid://bnyucwh84618k"]
 
 [ext_resource type="Script" uid="uid://5slhumngw65f" path="res://SCRIPTS/img.gd" id="1_ooct4"]
 [ext_resource type="Script" uid="uid://sbnlnika1tdm" path="res://SCRIPTS/paint_tool.gd" id="1_t20ps"]
 [ext_resource type="Texture2D" uid="uid://cman0h2eo3qfm" path="res://ASSETS/BRUSH TEXTURES/slant-brush.png" id="2_bcfri"]
 [ext_resource type="Script" uid="uid://dv4l4e2iu580c" path="res://SCRIPTS/grid_container.gd" id="2_swjvs"]
 [ext_resource type="Texture2D" uid="uid://b5geqegntfsu5" path="res://ASSETS/BRUSH OUTLINES/slant-brush-outline.png" id="5_ky0wf"]
+[ext_resource type="Texture2D" uid="uid://d1cqwyfadlyuu" path="res://ASSETS/DEBUG ASSETS/Fishman.png" id="6_sfgmd"]
 
 [node name="Paint-Tool" type="Node2D"]
 script = ExtResource("1_t20ps")
@@ -200,6 +201,10 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 text = "Controls:
 - Right click to toggle paint mode on and off
 "
+
+[node name="Model" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("6_sfgmd")
 
 [connection signal="value_changed" from="Panel/HSlider" to="Img" method="_on_h_slider_value_changed"]
 [connection signal="toggled" from="Panel/Eraser" to="Panel/GridContainer" method="_on_eraser_toggled"]
