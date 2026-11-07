@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://b5geqegntfsu5" path="res://ASSETS/BRUSH OUTLINES/slant-brush-outline.png" id="5_ky0wf"]
 [ext_resource type="Texture2D" uid="uid://d1cqwyfadlyuu" path="res://ASSETS/DEBUG ASSETS/Fishman.png" id="6_sfgmd"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ky0wf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="Paint-Tool" type="Node2D"]
 script = ExtResource("1_t20ps")
 
@@ -25,6 +28,7 @@ offset_left = 43.0
 offset_top = 50.0
 offset_right = 256.0
 offset_bottom = 487.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ky0wf")
 
 [node name="HSlider" type="HSlider" parent="Panel"]
 texture_filter = 1
