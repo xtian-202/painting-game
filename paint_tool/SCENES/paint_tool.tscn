@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bnyucwh84618k"]
+[gd_scene load_steps=8 format=3 uid="uid://bnyucwh84618k"]
 
 [ext_resource type="Script" uid="uid://5slhumngw65f" path="res://SCRIPTS/img.gd" id="1_ooct4"]
 [ext_resource type="Script" uid="uid://sbnlnika1tdm" path="res://SCRIPTS/paint_tool.gd" id="1_t20ps"]
