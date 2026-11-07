@@ -15,13 +15,9 @@ run/main_scene="uid://iwis14nao5mw"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
+[display]
 
-DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
+window/size/mode=2
 
 [filesystem]
 

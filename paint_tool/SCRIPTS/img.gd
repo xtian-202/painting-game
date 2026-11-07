@@ -11,7 +11,6 @@ extends Sprite2D
 		paint_color = value
 		current_color.color = value
 		update_brush()
-@export var image_size := Vector2i(256, 256)
 @export var brush_size := 20:
 	set(value):
 		brush_size = value
@@ -22,10 +21,19 @@ extends Sprite2D
 # regular variables
 var img : Image
 var brush_img : Image
+var image_size : Vector2i
+var window_size_x : int
+var window_size_y : int
 
 func _ready():
 	# set brush outline size to be accurate compared to brush size
 	brush_outline.scale = Vector2(0.025, 0.025)
+	
+	# establish canvas size
+	print(get_viewport().size)
+	window_size_x = get_viewport().size.x
+	window_size_y = get_viewport().size.y
+	image_size = Vector2i((window_size_x * 0.25), (window_size_y*0.45))
 	
 	# create player canvas
 	img = Image.create_empty(image_size.x, image_size.y, false, Image.FORMAT_RGBA8)
@@ -38,6 +46,8 @@ func _ready():
 
 func _process(delta):
 	brush_guide()
+	
+	#update_canvas()
 
 func paint_text(pos):
 	var rsize = brush_size + 5
@@ -136,3 +146,18 @@ func brush_guide():
 # signal functions
 func _on_h_slider_value_changed(value: float):
 	brush_size = value
+
+# in progress functions
+func update_canvas():
+	
+	# This code currently doesn't work because, while it does succeed in redrawing the canvas to be
+	# correctly scaled to the player's window, it redraws the canvas every frame, which erases any
+	# changes that the player made to the canvas. 
+	window_size_x = get_viewport().size.x
+	window_size_y = get_viewport().size.y
+	image_size = Vector2i((window_size_x * 0.25), (window_size_y*0.45))
+	
+	img = Image.create_empty(image_size.x, image_size.y, false, Image.FORMAT_RGBA8)
+	img.fill(Color.WHITE)
+	texture = ImageTexture.create_from_image(img)
+	update_brush()
