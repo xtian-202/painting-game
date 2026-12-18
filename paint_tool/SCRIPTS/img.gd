@@ -47,7 +47,7 @@ func _ready():
 func _process(delta):
 	brush_guide()
 	
-	#update_canvas()
+	update_paint_mode_label()
 
 func paint_text(pos):
 	var rsize = brush_size + 5
@@ -147,6 +147,16 @@ func brush_guide():
 func _on_h_slider_value_changed(value: float):
 	brush_size = value
 
+
+# update label that shows whether the player is in paint mode or not
+func update_paint_mode_label():
+	var label_on = load("res://ASSETS/DEBUG ASSETS/paint-mode-on.png")
+	var label_off = load("res://ASSETS/DEBUG ASSETS/paint-mode-off.png")
+	
+	if paint_mode == true:
+		$PaintModeLabel.texture = label_on
+	elif paint_mode == false:
+		$PaintModeLabel.texture = label_off
 # in progress functions
 func update_canvas():
 	
@@ -161,3 +171,4 @@ func update_canvas():
 	img.fill(Color.WHITE)
 	texture = ImageTexture.create_from_image(img)
 	update_brush()
+	
