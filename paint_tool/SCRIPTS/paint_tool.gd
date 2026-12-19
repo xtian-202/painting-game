@@ -31,5 +31,3 @@ func _process(delta):
 	model.position.y = window_size_y/2
 	paint_model_label.global_position.x = window_size_x/1.25
 	paint_model_label.global_position.y = window_size_y/5
-	
-	
