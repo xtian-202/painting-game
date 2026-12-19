@@ -19,5 +19,6 @@ func _process(delta):
 	$chat_button.position = window_size/2
 	
 	if $chat_button.button_pressed == true:
-		DialogueManager.show_example_dialogue_balloon(load("res://DIALOGUE/test.dialogue"), "start")
+		#DialogueManager.show_example_dialogue_balloon(load("res://DIALOGUE/test.dialogue"), "start")
+		DialogueManager.show_dialogue_balloon_scene("res://SCENES/test_balloon.tscn", load("res://DIALOGUE/test.dialogue"), "start")
 		$chat_button.button_pressed = false

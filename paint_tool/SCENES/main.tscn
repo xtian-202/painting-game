@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d37cccuyy0xid" path="res://SCENES/main.gd" id="1_i3vxn"]
 [ext_resource type="PackedScene" uid="uid://bnyucwh84618k" path="res://SCENES/paint_tool.tscn" id="1_xh1h4"]
 [ext_resource type="PackedScene" uid="uid://cf6mhuqf0dfeh" path="res://SCENES/room.tscn" id="2_ac0l5"]
-[ext_resource type="PackedScene" uid="uid://cyxwbxolqsmrg" path="res://chat_bubble.tscn" id="4_jsldp"]
+[ext_resource type="PackedScene" uid="uid://cyxwbxolqsmrg" path="res://SCENES/chat_bubble.tscn" id="4_jsldp"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_i3vxn")
