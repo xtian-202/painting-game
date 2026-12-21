@@ -25,6 +25,8 @@ var image_size : Vector2i
 var window_size_x : int
 var window_size_y : int
 
+## main functions
+
 func _ready():
 	# set brush outline size to be accurate compared to brush size
 	brush_outline.scale = Vector2(0.025, 0.025)
@@ -46,14 +48,15 @@ func _ready():
 
 func _process(delta):
 	brush_guide()
-	
 	update_paint_mode_label()
 
+# This function applies the players painting to the canvas
 func paint_text(pos):
 	var rsize = brush_size + 5
 			
 	img.blend_rect(brush_img, brush_img.get_used_rect(), pos - Vector2(brush_size/2.0, brush_size/2.0))
 	
+# This function updates the brush size
 func update_brush():
 	brush_img = brush_texture.get_image()
 	var rsize = brush_size + 5
@@ -64,6 +67,7 @@ func update_brush():
 			var cc = brush_img.get_pixel(x, y)
 			brush_img.set_pixel(x, y, paint_color * cc)
 
+# This function handles anything related to player input
 func _input(event: InputEvent):
 	
 	if event is InputEventMouseButton:
@@ -100,9 +104,8 @@ func _input(event: InputEvent):
 					
 			texture.update(img)
 
+# This function adds an outline depending on the brush that the player is using, which will appear when the player mouse is over the canvas and will guide them on where they're about to paint
 func brush_guide():
-	
-	# This function adds an outline depending on the brush that the player is using, which will appear when the player mouse is over the canvas and will guide them on where they're about to paint
 	
 	var player_mouse_pos = get_global_mouse_position()
 	var imgpos = $".".position
@@ -153,11 +156,13 @@ func update_paint_mode_label():
 	elif paint_mode == false:
 		$PaintModeLabel.texture = label_off
 
-# signal functions
+
+
+## signal functions
 func _on_h_slider_value_changed(value: float):
 	brush_size = value
 
-# in progress functions
+## in progress functions
 func update_canvas():
 	
 	# This code currently doesn't work because, while it does succeed in redrawing the canvas to be
