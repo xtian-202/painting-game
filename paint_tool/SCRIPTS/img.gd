@@ -143,11 +143,6 @@ func brush_guide():
 	elif brush_size == 40:
 		brush_outline.scale = Vector2(0.045, 0.045)
 
-# signal functions
-func _on_h_slider_value_changed(value: float):
-	brush_size = value
-
-
 # update label that shows whether the player is in paint mode or not
 func update_paint_mode_label():
 	var label_on = load("res://ASSETS/DEBUG ASSETS/paint-mode-on.png")
@@ -157,6 +152,11 @@ func update_paint_mode_label():
 		$PaintModeLabel.texture = label_on
 	elif paint_mode == false:
 		$PaintModeLabel.texture = label_off
+
+# signal functions
+func _on_h_slider_value_changed(value: float):
+	brush_size = value
+
 # in progress functions
 func update_canvas():
 	
