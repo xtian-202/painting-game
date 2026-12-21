@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://cyxwbxolqsmrg"]
+
+[ext_resource type="Script" uid="uid://3juwl2uegrl3" path="res://SCRIPTS/chat_bubble.gd" id="1_udckb"]
+
+[node name="chat_bubble" type="Node2D"]
+script = ExtResource("1_udckb")
+
+[node name="chat_button" type="Button" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.5
+offset_top = -4.5
+offset_right = 4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_hover_color = Color(0.411765, 1, 0, 1)
+theme_override_font_sizes/font_size = 60
+toggle_mode = true
+text = "Chat with NPC"
+flat = true
