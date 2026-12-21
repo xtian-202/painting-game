@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cf6mhuqf0dfeh"]
+[gd_scene load_steps=10 format=3 uid="uid://cf6mhuqf0dfeh"]
 
 [ext_resource type="Texture2D" uid="uid://d36epodvbwtb4" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_diff_4k.png" id="1_fwbdn"]
 [ext_resource type="Texture2D" uid="uid://bjb5334ri18o3" path="res://ASSETS/DEBUG ASSETS/TEXTURES/wood_texture_1/old_wooden_floor_03_nor_gl_4k.png" id="2_repru"]
@@ -28,12 +28,23 @@ uv1_scale = Vector3(2, 2, 2)
 material = SubResource("StandardMaterial3D_repru")
 size = Vector2(50, 25)
 
+[sub_resource type="Environment" id="Environment_repru"]
+ambient_light_source = 1
+
 [node name="Room" type="Node3D"]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.611503, -0.366303, 0.701346, 0.365376, 0.655497, 0.660927, -0.701829, 0.660414, -0.267, -0.234514, 12.4623, -9.64138)
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 12.462, -0.174884)
+light_energy = 8.614
 shadow_enabled = true
-sky_mode = 1
+spot_range = 60.0
+spot_attenuation = 0.25
+spot_angle = 27.62
+spot_angle_attenuation = 1.6245
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+light_energy = 0.0
+sky_mode = 2
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_l2ba7")
@@ -64,3 +75,6 @@ mesh = SubResource("QuadMesh_iknyl")
 [node name="Ceiling" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1.31134e-07, -3, 1.31134e-07, 0, -1.31134e-07, -3, 3, -1.31134e-07, 5.73206e-15, -0.0358181, 15, -0.014)
 mesh = SubResource("QuadMesh_iknyl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_repru")
